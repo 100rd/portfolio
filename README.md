@@ -1,102 +1,128 @@
-# Igor Gerasimov
+# Igor Gerasimov — Technical Portfolio & Experience Deep Dive
 
-**Principal DevOps / Platform Engineer**
+**Platform Engineering Manager · Principal Platform Engineer**
 
+- **Location:** Kraków, Poland (CET/CEST) · Remote (EU/US)
 - **Email:** rrd308510@gmail.com
-- **Location:** Remote (EU/US)
-- **Languages:** English · Ukrainian · Russian
+- **Certification:** AWS Solutions Architect — Professional (Active)
+- **Languages:** English (Fluent) · Ukrainian (Native) · Russian (Native)
 
-[GitHub](https://github.com/IgorGerasimow) | [LinkedIn](https://www.linkedin.com/in/igor-gerasimov-a0bb6b26b/) | [Platform Design](https://github.com/IgorGerasimow/platform-design)
+[GitHub](https://github.com/100rd) | [LinkedIn](https://www.linkedin.com/in/gigor123/) | [Platform Design](https://github.com/100rd/platform-design) | [Trading Platform IaC](https://github.com/100rd/aws-trading-platform)
 
 ---
 
 ## Summary
 
-Principal-level infrastructure engineer with 13+ years of experience building and operating high-load distributed systems across AI, blockchain, HFT, and AdTech. Specialize in transforming complex infrastructure into stable, scalable platforms — Kubernetes clusters scaled to 3,000+ nodes, multi-account AWS organizations, and GitOps pipelines serving hundreds of microservices. Led teams of up to 12 engineers, drove org-wide platform strategy, and built developer experience that makes the right thing the easy thing.
+Platform Engineering Manager and Principal Infrastructure Engineer with 14+ years of experience building, scaling, and leading cloud and bare-metal platforms across fintech, low-latency trading, crypto, edge computing, and AdTech.
 
-**AWS Solutions Architect — Professional**
+I operate at the intersection of hands-on architecture and engineering leadership — leading teams of up to 12 engineers while setting org-wide platform strategy, governance, and developer experience. This repository serves as the **technical companion** to my CV and LinkedIn, linking outcomes directly to architecture artifacts, IaC modules, Kubernetes operators, and GitOps pipelines.
 
 ---
 
-## Experience
+## Technical Showcase & Code Index
 
-### Principal Platform Engineer — bolt.com
-*March 2023 – Present · Remote · Team: 12 engineers*
+### Featured Repositories
+- [**platform-design**](https://github.com/100rd/platform-design) — Three-tier transaction analytics & platform reference architecture (AWS control plane across 4 EU regions + UK bare-metal + edge): 143 Terraform modules, 158 Terragrunt catalog units, 57 ADRs, 35 CI/CD & policy workflows, `platform-contracts/`, agentic `ai-sre/`, and custom Go DNS failover controllers.
+- [**aws-trading-platform**](https://github.com/100rd/aws-trading-platform) — Cell-based multi-region AWS trading infrastructure scaffold: Terragrunt, EKS, Transit Gateway peering, Global Accelerator, Aurora Global DB, NATS JetStream, and ArgoCD App-of-Apps.
+- [**advanced-gitops-experiments**](https://github.com/100rd/advanced-gitops-experiments) — Multi-stage GitOps and progressive delivery patterns using ArgoCD and Kargo.
+- [**shared-actions**](https://github.com/100rd/shared-actions) — Reusable GitHub Actions workflows for standardized platform delivery.
 
-- Designed Kubernetes clusters (EKS & bare-metal) for AI inference, HFT, and high-throughput services
-- Architected GitOps pipelines (GitHub Actions → ArgoCD → Kargo) for code, config, and AI model delivery
-- Unified infrastructure covering 13 internal subprojects under single platform setup
-- Designed multi-account AWS Organization with SCPs, SSO, GuardDuty, Transit Gateway networking
-- Multi-region deployment (4 EU regions) using Terraform & Terragrunt (Gruntwork Reference Architecture)
-- Built application templates with 12-Factor principles and unified delivery documentation
-- Reduced compute costs by ~20% through Karpenter/KEDA autoscaling and workload profiling
-- Multi-layer observability: Grafana, Loki, Tempo, Mimir, OpenTelemetry, Pyroscope with SLO-based alerting
-- SOC2/ISO27001 compliance (Vault, External Secrets, SOPS, OPA/Gatekeeper, Checkov)
-- Integrated agentic AI workflows (LangGraph/Langfuse) into platform tooling
-- Built custom Go controllers for DNS monitoring and automated failover
-- Established RFC process, ADRs, blameless post-mortems, and platform engineering standards
+### Hands-On Examples in This Repository
+
+| Area | Path | What’s Inside |
+|------|------|---------------|
+| **GitOps (ArgoCD & Flux)** | [`ciCd/argocd/`](ciCd/argocd/) · [`ciCd/flux/`](ciCd/flux/) | Multi-region ArgoCD application layouts (`eu-central-1`, `ca-central-1`, `sa-east-1`), Helm charts, Flux GitOps config |
+| **CI Workflows** | [`ciCd/github/`](ciCd/github/) | GitHub Actions delivery and validation pipelines |
+| **Terraform & Terragrunt** | [`terraform/terragrunt/`](terraform/terragrunt/) · [`terraform/`](terraform/) | Multi-environment Terragrunt structures and microservices platform IaC |
+| **Custom K8s Operator** | [`kubernetes/gaming-operator/`](kubernetes/gaming-operator/) | Kubernetes operator architecture and manifests |
+| **Observability Design** | [`design/casino-observability/`](design/casino-observability/) | High-throughput observability architecture design |
+| **Platform Engineering Notes** | [`docs/platform-engineering.md`](docs/platform-engineering.md) | Platform engineering patterns and practices |
+
+---
+
+## Experience (Outcomes + Technical Depth)
+
+### Principal Platform Engineer / Platform Engineering Lead — Bolt Financial
+*Mar 2023 – Present · Kraków, Poland (Remote) · Team: 12 engineers*
+
+Leading platform engineering for Bolt’s internal investment and low-latency trading division (non-public product line alongside core checkout fintech) as well as AI inference workloads.
+
+- **Platform unification:** Consolidated 13 internal subprojects onto a single multi-account AWS Organization (`Management`, `Network`, `NonProd`, `Prod`, `DR`) deployed across 4 EU regions with SCPs, SSO, GuardDuty, and Transit Gateway networking.
+- **Hybrid compute & reliability:** Architected EKS and bare-metal Kubernetes platforms for AI inference, low-latency trading analytics, and high-throughput services, complemented by custom Go controllers for DNS monitoring and automated failover.
+- **FinOps & autoscaling:** Cut compute spend by ~20% via Karpenter/KEDA autoscaling, Spot/Graviton profiling, and workload right-sizing.
+- **GitOps & DevEx:** Built multi-stage GitOps delivery (`GitHub Actions → ArgoCD → Kargo`) and 12-Factor service templates covering application code, config, and AI model promotion.
+- **Security & observability:** Achieved SOC2/ISO27001 platform readiness (`Vault`, `External Secrets`, `SOPS`, `OPA/Gatekeeper`, `Checkov`) and deployed multi-layer SLO-based observability (`Grafana`, `Loki`, `Tempo`, `Mimir`, `OpenTelemetry`, `Pyroscope`).
+- **Leadership & AI tooling:** Led 12 engineers (hiring, mentoring, RFC/ADR governance, blameless post-mortems) and integrated agentic AI workflows (`LangGraph`/`Langfuse`) into platform operations.
+
+*Deep technical stack:* AWS, Bare-Metal, Kubernetes (EKS), Terraform, Terragrunt (Gruntwork patterns), Karpenter, KEDA, ArgoCD, Kargo, GitHub Actions, Cilium, Istio, Vault, OPA/Gatekeeper, Grafana/Loki/Tempo/Mimir/OTel/Pyroscope, Go, Python, LangGraph, Langfuse.
 
 ---
 
 ### Senior DevOps Engineer / Team Lead — Celsius Network
-*December 2021 – February 2023 · Tel Aviv, Israel · Team: 6 engineers*
+*Jan 2021 – Feb 2023 · Remote · Team: 6 engineers*
 
-- Migrated ~30 AWS accounts to 4, reducing costs and operational complexity significantly
-- Implemented multi-region failover achieving 99.9% uptime
-- Reduced Terraform and CI execution time by 80% through modularization and caching
-- Managed Solana and Ethereum blockchain nodes in Kubernetes
-- Hardened IAM, network policies, Vault-based secrets, Checkov scanning
-- Led incident response, established blameless post-mortem culture
+Led a 6-engineer infrastructure team operating a high-load crypto-finance platform through peak growth and operational wind-down.
+
+- **Large-scale Kubernetes:** Scaled Kubernetes clusters up to **3,000+ nodes** for peak trading, staking, and blockchain workloads, including Solana and Ethereum validator and RPC nodes.
+- **Account consolidation:** Migrated **~30 fragmented AWS accounts into 10** structured accounts, reducing operational complexity, blast radius, and cloud overhead.
+- **CI & IaC velocity:** Reduced Terraform and CI execution times by **80%** through state/module decomposition and caching.
+- **Resilience & security:** Implemented multi-region failover, incident response procedures, blameless post-mortems, IAM least-privilege hardening, network policies, Vault-managed secrets, and Checkov CI gates; owned the 1.5-year platform roadmap.
+
+*Deep technical stack:* AWS, GCP, Kubernetes (EKS), Terraform, ArgoCD, Vault, Prometheus, Grafana, Kafka, Checkov.
+
+---
+
+### Principal Cloud & Migration Advisor — Cloud & Platform Advisory (Independent)
+*Jan 2020 – Apr 2025 · Remote · Part-time / Advisory*
+
+Independent cloud migration and platform architecture advisory for high-growth fintech and Web3 teams, including **Rarible** and **TheGuarantors**.
+
+- Guided AWS/EKS cloud migrations, environment standardization, and 12-Factor microservices onboarding.
+- Designed GitOps CI/CD workflows (`ArgoCD`, `Tekton`, `GitHub Actions`) and modular Terraform/Terragrunt structures with isolated state boundaries.
+- Advised engineering leadership on platform team topology, hiring, and operational readiness.
 
 ---
 
 ### Senior DevOps Engineer / Team Lead — Hivecell
-*February 2018 – November 2021 · Remote · Team: 4 engineers*
+*Feb 2018 – Dec 2020 · Remote · Team: 4 engineers*
 
-- Architected Kubernetes infrastructure with Cilium networking and Istio service mesh
-- Built CI/CD with ArgoCD & Helm: preview environments, blue-green testing, hundreds of services
-- Implemented SLO-based monitoring with Prometheus/Grafana and RCA frameworks
-- Mentored engineers, created personalized growth plans
+Led a 4-engineer DevOps team building multi-cloud and bare-metal/ARM64 edge-computing infrastructure.
+
+- Architected Kubernetes clusters across AWS, IBM Cloud, and bare-metal/ARM64 nodes with Cilium networking and Istio service mesh.
+- Built GitOps/Helm delivery pipelines with ephemeral preview environments and blue-green testing across microservices.
+- Implemented SLO-based monitoring (`Prometheus`/`Grafana`), structured RCA frameworks, and personalized engineer growth plans.
 
 ---
 
-### Senior DevOps Engineer — StrikeAd → Sizmek → Amazon
-*July 2013 – January 2018 · Kraków, Poland*
+### Senior DevOps Engineer — StrikeAd by Sizmek
+*Jul 2014 – Jan 2018 · Kraków, Poland*
 
-- Scaled Kubernetes clusters up to 250 nodes avg (peaks 3,000+) for AdTech serving billions of requests
-- Implemented zero-downtime blue-green deployments
-- Reduced build times from 20 to 3 minutes (85% improvement), cut operational costs by 25%
+Core infrastructure engineer for a high-throughput mobile AdTech/RTB platform serving billions of daily ad requests (acquired by Sizmek in 2015).
+
+- Operated and scaled AWS and Kubernetes infrastructure (~250-node baseline with elastic peak scaling) under strict RTB latency budgets.
+- Implemented zero-downtime blue-green deployment pipelines.
+- Reduced build times from 20 to 3 minutes (**85% improvement**) and cut operational infrastructure costs by **25%**.
 
 ---
 
 ### DevOps Engineer — Dataxu
-*2011 – 2013 · Remote*
+*Jan 2012 – Jun 2014 · Remote*
 
-- Migrated from Puppet to Ansible; early Docker/Kubernetes adoption (2012)
-- Built log analytics (Elasticsearch, Kibana, Graylog), deployed GitLab CI
+Infrastructure modernization for a programmatic advertising platform on AWS and bare-metal.
+
+- Migrated configuration management from Puppet to Ansible and led early containerization initiatives (LXC / early Docker adoption from 2013).
+- Built centralized log analytics (`Elasticsearch`, `Graylog`, `Kibana`) and deployed `GitLab CI` with optimized runners.
 
 ---
 
-## Technical Stack
+## Core Technical Stack
 
 | Category | Technologies |
 |---|---|
-| **Orchestration** | Kubernetes (EKS, GKE, AKS, bare-metal, kubespray) — up to 3,000+ nodes |
-| **Autoscaling** | Karpenter, KEDA, WPA (Watermark Pod Autoscaler), HPA |
-| **Networking** | Cilium, Istio, Transit Gateway, custom DNS failover (Go) |
-| **IaC** | Terraform, Terragrunt (6yr daily), AWS CDK |
-| **Cloud** | AWS (~10yr), GCP (~5yr), Azure (~5yr), Cloudflare, OVH |
-| **CI/CD** | GitHub Actions, ArgoCD, Kargo, Flux, Jenkins, GitLab CI |
-| **Observability** | Grafana, Prometheus, Loki, Tempo, Mimir, Datadog, OpenTelemetry, Pyroscope |
-| **Security** | Vault, External Secrets, SOPS, OPA/Gatekeeper, Checkov, GuardDuty |
-| **Data** | PostgreSQL, MySQL, MongoDB, Aerospike · Kafka, Pulsar |
-| **AI/ML** | LangGraph, Langfuse |
-| **Languages** | Python, Go, Bash |
-| **Compliance** | SOC2, ISO27001 |
-
----
-
-## Portfolio
-
-- [Platform Design](https://github.com/IgorGerasimow/platform-design) — Production-grade multi-account AWS: 22 TF modules, EKS, Karpenter, GitOps, Kargo, observability
-- [Portfolio](https://github.com/IgorGerasimow) — Detailed technical experience and architecture examples
+| **Cloud & Compute** | AWS (10+ yrs: Organizations, EKS, EC2, RDS, TGW, IAM/SSO, GuardDuty), Bare-Metal (Talos Linux, Cluster API, ARM64), GCP (working), Cloudflare |
+| **Orchestration & Scaling** | Kubernetes (EKS, bare-metal, Kubespray — up to 3,000+ nodes), Karpenter, KEDA, HPA, WPA |
+| **IaC & Policy** | Terraform, Terragrunt, OPA/Gatekeeper, Kyverno, Checkov, Conftest, Infracost |
+| **GitOps & CI/CD** | GitHub Actions, ArgoCD, Kargo, Flux, Helm, Tekton, GitLab CI, Ansible |
+| **Networking & Reliability** | Cilium, Istio, Transit Gateway, Route53/Cloudflare, Custom Go DNS Failover Controllers |
+| **Observability & Security** | Prometheus, Grafana, Loki, Tempo, Mimir, OpenTelemetry, Pyroscope · Vault, External Secrets, SOPS, Cosign · SOC2 / ISO27001 |
+| **AI & Languages** | Go, Python, Bash, HCL · vLLM, TensorRT-LLM, LangGraph, Langfuse |
